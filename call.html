@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكالمة فيديو - SYM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082b57">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06142a;color:#e8f0fc;font-family:"Segoe UI",Tahoma,Arial,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;align-items:center;background:#082b57}
+#st{font-size:.9rem;opacity:.9}
+.stage{flex:1;position:relative;background:#000;min-height:0}
+#rv{width:100%;height:100%;object-fit:contain;background:#000}
+#lv{position:absolute;bottom:12px;inset-inline-start:12px;width:28vw;max-width:180px;border-radius:12px;border:2px solid #fff4;background:#111;transform:scaleX(-1)}
+.note{font-size:.75rem;opacity:.7;padding:4px 14px;text-align:center;background:#082b57}
+.bar{display:flex;gap:12px;justify-content:center;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#082b57}
+button{border:0;border-radius:50%;width:54px;height:54px;font-size:1.3rem;cursor:pointer;background:#1d3a66;color:#fff}
+button.off{background:#8a2a2a}button.end{background:#d93025}
+</style>
+</head>
+<body>
+<header><b>SYM · مكالمة فيديو</b><span id="st">جارٍ التجهيز…</span></header>
+<div class="stage"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video></div>
+<div class="note">المكالمة مباشرة بين الطرفين ومشفّرة، ولا تُسجَّل على خادمنا. التطبيق لا يغني عن الطوارئ.</div>
+<div class="bar"><button id="bm" title="الميكروفون">🎤</button><button id="bc" title="الكاميرا">📷</button><button id="be" class="end" title="إنهاء">📞</button></div>
+<script src="config.js"></script>
+<script>
+var API=window.SYM_API||"",Q=new URLSearchParams(location.search),room=Q.get("room"),key=Q.get("key")||"";
+var ws,pc,local,ice=[],pend=[],mic=true,cam=true,ended=false;
+function $(i){return document.getElementById(i)}
+function st(m){$("st").textContent=m}
+function send(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}
+function tok(){try{return JSON.parse(localStorage.getItem("sym_tk")||"{}").a||""}catch(e){return ""}}
+function mk(){if(pc)pc.close();pend=[];pc=new RTCPeerConnection({iceServers:ice});
+ local.getTracks().forEach(function(t){pc.addTrack(t,local)});
+ pc.ontrack=function(e){$("rv").srcObject=e.streams[0]};
+ pc.onicecandidate=function(e){if(e.candidate)send({type:"candidate",candidate:e.candidate})};
+ pc.onconnectionstatechange=function(){var s=pc.connectionState;if(s==="connected")st("متصل");else if(s==="failed")st("تعذّر الاتصال المباشر. قد تحتاج الشبكة إلى خادم TURN.");else if(s==="disconnected")st("الاتصال ضعيف…")}}
+function drain(){var p=Promise.resolve();while(pend.length){(function(c){p=p.then(function(){return pc.addIceCandidate(c)})})(pend.shift())}return p}
+function onmsg(ev){var m;try{m=JSON.parse(ev.data)}catch(e){return}
+ var run=function(){
+  if(m.type==="ready"){ice=m.ice||[];st("بانتظار الطرف الآخر…");return}
+  if(m.type==="peer-present"){st("جارٍ الاتصال…");return}
+  if(m.type==="peer-joined"){st("جارٍ الاتصال…");mk();return pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){send({type:"offer",sdp:pc.localDescription})})}
+  if(m.type==="offer"){mk();return pc.setRemoteDescription(m.sdp).then(drain).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(function(){send({type:"answer",sdp:pc.localDescription})})}
+  if(m.type==="answer"&&pc)return pc.setRemoteDescription(m.sdp).then(drain);
+  if(m.type==="candidate"&&m.candidate){if(pc&&pc.remoteDescription)return pc.addIceCandidate(m.candidate);pend.push(m.candidate);return}
+  if(m.type==="peer-left"){st("غادر الطرف الآخر");$("rv").srcObject=null;if(pc){pc.close();pc=null}return}
+  if(m.type==="bye"){st("أنهى الطرف الآخر المكالمة");return}
+  if(m.type==="error"){ended=true;st(m.message);return}
+ };
+ Promise.resolve().then(run).catch(function(){st("حدث خطأ في الاتصال")})}
+function connect(){var t=key?"key="+encodeURIComponent(key):"token="+encodeURIComponent(tok());
+ ws=new WebSocket(API.replace(/^http/,"ws")+"/ws/call/"+encodeURIComponent(room)+"?"+t);
+ ws.onmessage=onmsg;ws.onclose=function(){if(!ended)st("انقطع الاتصال بالخادم")};ws.onerror=function(){st("تعذّر الاتصال بالخادم")}}
+$("bm").onclick=function(){mic=!mic;if(local)local.getAudioTracks().forEach(function(t){t.enabled=mic});this.className=mic?"":"off"};
+$("bc").onclick=function(){cam=!cam;if(local)local.getVideoTracks().forEach(function(t){t.enabled=cam});this.className=cam?"":"off"};
+$("be").onclick=function(){ended=true;send({type:"bye"});try{ws.close()}catch(e){}if(pc)pc.close();if(local)local.getTracks().forEach(function(t){t.stop()});if(key){st("انتهت المكالمة");this.disabled=true}else location.href="index.html"};
+(function(){
+ if(!room)return st("رابط غير صحيح");
+ if(!API)return st("لم يُضبط عنوان الخادم في config.js");
+ if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return st("يلزم فتح الصفحة عبر HTTPS في متصفح يدعم المكالمات");
+ if(!key&&!tok())return st("سجّل الدخول من التطبيق أولًا");
+ navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:"user"},audio:{echoCancellation:true,noiseSuppression:true}})
+  .then(function(s){local=s;$("lv").srcObject=s;connect()}).catch(function(){st("لم يُسمح بالكاميرا أو الميكروفون")});
+})();
+</script>
+</body>
+</html>

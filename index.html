@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>SYM Medical Consulting – Call Your Doctor</title>
+<meta name="claude:search" content="نموذج تطبيق رعاية صحية رقمي باسم SYM Medical Consulting وشعار Call Your Doctor: تصفح أطباء تجريبيين، حجز مواعيد، سجل صحي، وتذكيرات أدوية، بتصميم أزرق داكن مع شعار درع وصولجان طبي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d7a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eef3fa;--card:#fff;--tx:#0e2342;--mu:#5d7090;--pr:#0b3d7a;--pr2:#e1ecfb;--ac:#2f80ed;--bd:#d3deef;--er:#b3261e;--ok:#1b7f4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1424;--card:#11213a;--tx:#e8f0fc;--mu:#93a8c9;--pr:#5da2ff;--pr2:#183154;--ac:#5da2ff;--bd:#223a5e;--er:#ff8a80;--ok:#6fdc9c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1424;--card:#11213a;--tx:#e8f0fc;--mu:#93a8c9;--pr:#5da2ff;--pr2:#183154;--ac:#5da2ff;--bd:#223a5e;--er:#ff8a80;--ok:#6fdc9c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;line-height:1.5}
+.top{background:linear-gradient(135deg,#0b3d7a,#2f80ed);color:#fff;padding:14px 16px 18px;display:flex;align-items:center;gap:12px}
+.top h1{font-size:1.1rem;margin:0;letter-spacing:.5px}.top small{opacity:.85;display:block;font-size:.78rem}
+main{max-width:720px;margin:0 auto;padding:14px 14px 96px}
+h2{font-size:1.05rem;margin:14px 2px 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.card h3{margin:0;font-size:1rem}.mu{color:var(--mu);font-size:.85rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 10px;text-align:center;cursor:pointer;font:inherit;color:var(--tx)}
+.tile b{display:block;font-size:1.5rem}
+.btn{border:0;border-radius:12px;padding:9px 14px;font:inherit;cursor:pointer;background:var(--pr);color:#fff}
+.btn.s{background:var(--pr2);color:var(--pr)}.btn.d{background:transparent;color:var(--er);border:1px solid var(--er)}
+.tag{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:10px;padding:1px 9px;font-size:.75rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;margin-top:8px}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:.72rem;padding:8px 2px;cursor:pointer}
+nav button.on{color:var(--pr);font-weight:700}nav span{display:block;font-size:1.25rem}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--tx);width:min(92vw,440px);padding:18px}dialog::backdrop{background:#0008}
+.err{color:var(--er);font-size:.85rem;min-height:1.2em;margin-top:6px}
+.warn{background:var(--pr2);border-radius:12px;padding:10px 12px;font-size:.82rem;margin-top:10px}
+.call{height:210px;border-radius:16px;background:#0b1e3a;color:#cfe0fa;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:.9rem}
+footer{text-align:center;color:var(--mu);font-size:.78rem;padding:10px}
+a.btn{text-decoration:none;display:inline-block;direction:ltr}.tag.w{color:var(--er)}.mu a{color:var(--pr)}
+
+.top{display:block;padding:16px 16px 4px;background:linear-gradient(135deg,#061f45,#0b3d7a 55%,#2f80ed)}
+.hrow{display:flex;align-items:center;gap:12px}.hrow svg{animation:fl 4s ease-in-out infinite}
+.ecg{width:100%;height:34px;display:block;margin-top:6px}.ecg path{fill:none;stroke:#bfe0ff;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:ec 3.2s linear infinite}
+@keyframes ec{to{stroke-dashoffset:-1}}@keyframes fl{50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ecg path,.hrow svg{animation:none}.ecg path{stroke-dashoffset:0}}
+.glass{background:linear-gradient(135deg,var(--pr2),var(--card));border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 6px 24px #0b3d7a22}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px 2px;font:inherit;font-size:.72rem;color:var(--tx);cursor:pointer;line-height:1.3}.cat b{display:block;font-size:1.5rem}.cat small{display:block;color:var(--mu)}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;margin:6px 0 0 6px}
+.emg{background:#b3261e;color:#fff;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:.88rem}
+.hd{display:flex;align-items:center;gap:10px}.gr{flex:1}.av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.15rem;flex:none}
+.star{border:0;background:none;font-size:1.4rem;cursor:pointer;color:var(--ac)}
+.tag.ok{background:#d9f2e3;color:#14663b}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#0e2342;color:#fff;padding:8px 16px;border-radius:20px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div class="hrow"><svg width="54" height="54" viewBox="0 0 120 120" aria-label="شعار SYM"><rect width="120" height="120" rx="22" fill="#082b57"/><path d="M26 108V56a34 34 0 0 1 68 0v52" fill="none" stroke="#8ec0ff" stroke-width="3"/><path d="M58 38C46 26 30 28 18 38c14 0 26 2 40 6zM62 38c12-12 28-10 40 0-14 0-26 2-40 6z" fill="#cfe4ff"/><path d="M60 26v74" stroke="#cfe4ff" stroke-width="4"/><circle cx="60" cy="23" r="5" fill="#cfe4ff"/><path d="M60 52c20 4 20 14 0 18s-20 14 0 18c14 3 14 9 0 12" fill="none" stroke="#8ec0ff" stroke-width="3.5" stroke-linecap="round"/><path d="M30 104h60" stroke="#8ec0ff" stroke-width="3"/></svg><div><h1>SYM Medical Consulting</h1><small>Call Your Doctor · اتصل بطبيبك</small></div></div><svg class="ecg" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 20H70L80 20L88 6L98 34L108 14L114 20H170L180 20L188 8L198 32L208 16L214 20H300"/></svg></header>
+<main id="v"></main>
+<footer>تصميم: Samaher Al-Janabi · نموذج تجريبي، البيانات على جهازك فقط</footer>
+<div id="toast" class="toast"></div>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script src="config.js"></script>
+<script>
+// SYM Medical Consulting - Designer: Samaher Al-Janabi
+// ضع عنوان الخادم (https://...) هنا. إذا تُرك فارغًا يعمل التطبيق بالوضع التجريبي على جهازك فقط.
+var API_BASE=window.SYM_API||"";
+var TK={a:"",r:""};try{TK=Object.assign(TK,JSON.parse(localStorage.getItem("sym_tk")||"{}"))}catch(e){}
+function stk(a,r){TK={a:a||"",r:r||""};try{localStorage.setItem("sym_tk",JSON.stringify(TK))}catch(e){}}
+function raw(p,o){o=o||{};o.headers=Object.assign({"Content-Type":"application/json"},TK.a?{Authorization:"Bearer "+TK.a}:{},o.headers||{});
+ return fetch(API_BASE+p,o).then(function(r){var s=r.status;if(s===204)return {s:s};return r.json().catch(function(){return {}}).then(function(d){return {s:s,d:d}})})}
+function fin(x){if(x.s===204)return null;if(x.s<200||x.s>=300){if(x.s===401)stk();throw new Error(typeof x.d.detail==="string"?x.d.detail:"بيانات غير صحيحة")}return x.d}
+function rq(p,o){return raw(p,o).then(function(x){
+ if(x.s===401&&TK.r&&p.indexOf("/auth/")!==0)return raw("/auth/refresh",{method:"POST",body:JSON.stringify({refresh_token:TK.r})}).then(function(y){
+  if(y.s!==200){stk();throw new Error("انتهت الجلسة، سجّل الدخول مرة أخرى")}stk(y.d.access_token,y.d.refresh_token);return raw(p,o).then(fin)});
+ return fin(x)})}
+var J=JSON.stringify;
+var REM={
+ docs:function(){return rq("/doctors?limit=200")},
+ add:function(n,s,p,c){return rq("/doctors",{method:"POST",body:J({name:n,specialty:s,phone:p,category:c})})},
+ report:function(id){return rq("/doctors/"+id+"/reports?reason="+encodeURIComponent("رقم أو معلومة غير صحيحة"),{method:"POST"})},
+ book:function(b){return rq("/appointments",{method:"POST",body:J(b)})},
+ appts:function(){return rq("/appointments")},
+ cancel:function(id){return rq("/appointments/"+id,{method:"DELETE"})},
+ recs:function(){return rq("/records")},
+ addRec:function(k,x){return rq("/records",{method:"POST",body:J({kind:k,text:x})})},
+ delRec:function(id){return rq("/records/"+id,{method:"DELETE"})},
+ meds:function(){return rq("/medications")},
+ addMed:function(n,s,t){return rq("/medications",{method:"POST",body:J({name:n,schedule:s,remind_at:t||""})})},
+ files:function(){return rq("/attachments")},
+ delMed:function(id){return rq("/medications/"+id,{method:"DELETE"})},
+ suggest:function(id,a,b,c){return rq("/doctors/"+id+"/location-suggestions",{method:"POST",body:J({lat:a,lng:b,address:c})})}};
+var L={a:[],r:[],m:[],x:[],loc:{}};try{L=Object.assign(L,JSON.parse(localStorage.getItem("sym2")||"{}"))}catch(e){}
+function ls(){try{localStorage.setItem("sym2",J(L))}catch(e){}}
+function P(v){return Promise.resolve(v)}
+function nid(){return Date.now()*1000+Math.floor(Math.random()*1000)}
+function today(){return new Date().toISOString().slice(0,10)}
+var DEMO=[];
+var DIR=[["د. صبيح الفتلاوي","أطفال","أطفال",["07818279246"],""],["د. محمد رضا جودي","مجاري بولية","بولية",["07728994465"],""],["د. برير","أشعة وسونار","أشعة",["07827887222"],"الاسم غير واضح في القائمة الأصلية"],["د. سلام فؤاد","جملة عصبية","عصبية",["07817279198"],""],["د. مروان العلواني","باطنية وجهاز هضمي","باطنية",["07814275015"],"ورد مرتين"],["د. حسين السلطاني","جلدية وتجميل","جلدية",["07801506985"],""],["د. عدي الصالحي","قلبية","قلبية",["07823025967"],""],["د. حسن المعموري","قلبية","قلبية",["07828328434"],""],["د. حارث الأسدي","أنف وأذن وحنجرة","أنف وأذن وحنجرة",["07800907756"],""],["د. حسنين الياسري","قلبية","قلبية",["07818922373"],""],["د. سارة","تخطيط دماغ وأعصاب","عصبية",["07819424804"],"الاسم الكامل غير مذكور"],["د. محسن الطائي","باطنية وجهاز هضمي وغدد، جراح","باطنية",["07801245457"],""],["د. حميد هشام حميد","جراحة جملة عصبية وعمود فقري","عصبية",["07735310317"],""],["د. صفاء محمد فاضل الطائي","استشاري جراحة الجملة العصبية (بورد)","عصبية",["07806005295"],"الحجز من 2 ظهرًا إلى 9 مساءً"],["د. ياسمين الصفار","غير محدد","غير محدد",["07828175465"],""],["د. أحمد تركي","غير محدد","غير محدد",["07801673949"],""],["د. نصار عبد الأئمة","غير محدد","غير محدد",["07807379737"],""],["د. صلاح الجنابي","غير محدد","غير محدد",["07804266355"],"ورد مرتين"],["د. مهند السماك","غير محدد","غير محدد",["07801246073"],""],["د. علي صالح بيعي","غير محدد","غير محدد",["07808046652"],""],["د. محمد الفواز","غير محدد","غير محدد",["07813552662"],""],["د. أشواق شويلة","غير محدد","غير محدد",["07826267728"],""],["د. حاكم","أطفال","أطفال",["07804475724"],"الاسم الكامل غير مذكور"],["د. صباح الربيعي","غير محدد","غير محدد",["07719114317"],""],["د. رافد الحسيني","غير محدد","غير محدد",["07808879189"],""],["د. حسين عودة (أبو عقيل)","غير محدد","غير محدد",["07732921525"],""],["د. ربيع","أطفال","أطفال",["07823058503"],"الاسم الكامل غير مذكور"],["د. إيهاب رعد","غير محدد","غير محدد",["07726566716"],""],["د. جعفر","كسور","عظام",["07804469316"],""],["د. عبد اللطيف زيدي","كسور","عظام",["07804219213"],""],["د. فاضل الحميري","غير محدد","غير محدد",["07736128344"],""],["د. عدنان حنظل","غير محدد","غير محدد",["07601433548","07808954404"],"شارع 60"],["د. أحمد عبد الحليم الشمري","غير محدد","غير محدد",["07806136115"],""],["د. ناظم عبيس العادلي","جراحة العظام والمفاصل والكسور وتبديل المفاصل","عظام",["07601289252","07906464707"],""],["د. ماهر عبد الكاظم خضير الزغيبي","باطنية، قلبية، صدرية، هضمي، كلى، سكري","قلبية",["07822944423"],""],["مختبر عين شمس التخصصي (د. رفيف علاء سعيد)","تحليلات مرضية","مختبر",[],"لا يوجد رقم في القائمة"],["د. ماجد ياس الشمري","جراحة هضمية وكبد وقنوات صفراوية، مسالك، ثدي ودرقية، ناظورية","جراحة",["07730393582"],""],["د. نادية مضر سليمان الحلي","استشارية نسائية وتوليد وعقم","نسائية",["07806750486"],""],["د. زينة سعيد سلمان الفاضلي","جلدية وتناسلية وحساسية، تجميل وليزر","جلدية",["07806615841"],"عطلة الخميس"],["د. علي حسن الجبوري","أنف وأذن وحنجرة","أنف وأذن وحنجرة",["07801760392"],"عطلة الخميس"],["د. زياد كامل الجنابي","طب وجراحة العيون، شبكية","عيون",["07808387220"],""],["د. سوسن محمد علي محمد","نسائية وتوليد وعقم","نسائية",["07808762154"],""],["د. تموز مزهي محسن","كلى وبروستات ومسالك بولية وعقم الرجال","بولية",["07810594010"],""]].map(function(x,i){return {id:100+i,name:x[0],specialty:x[1],category:x[2],phones:x[3],note:x[4],available_time:'',verified:false,telemedicine:false}});DEMO=DEMO.concat(DIR);
+function rm(k,id){L[k]=L[k].filter(function(x){return x.id!==id});ls();return P()}
+var LOC={
+ docs:function(){return P(DEMO.concat(L.x).map(function(d){var l=L.loc[d.id];return l?Object.assign({},d,{lat:l[0],lng:l[1],address:l[2]}):d}))},
+ add:function(n,s,p,c){if(DEMO.concat(L.x).some(function(d){return d.phones.indexOf(p)>=0}))return Promise.reject(new Error("هذا الرقم موجود مسبقًا"));
+  L.x.unshift({id:nid(),name:n,specialty:s,category:c||"أخرى",phones:[p],note:"أضيف يدويًا، لم يُتحقق منه",available_time:"",verified:false,telemedicine:false,source:"user"});ls();return P()},
+ report:function(){return P()},
+ book:function(b){var d=DEMO.filter(function(x){return x.id===b.doctor_id})[0];
+  if(L.a.some(function(a){return a.doctor_id===b.doctor_id&&a.date===b.date&&a.time===b.time}))return Promise.reject(new Error("هذا الوقت محجوز مسبقًا"));
+  L.a.push({id:nid(),doctor_id:b.doctor_id,doctor:d?d.name:"-",date:b.date,time:b.time,patient_name:b.patient_name});ls();return P()},
+ appts:function(){return P(L.a.slice().sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1}))},
+ cancel:function(id){return rm("a",id)},
+ recs:function(){return P(L.r)},
+ addRec:function(k,x){L.r.unshift({id:nid(),kind:k,text:x,date:today()});ls();return P()},
+ delRec:function(id){return rm("r",id)},
+ meds:function(){return P(L.m)},
+ addMed:function(n,s,t){L.m.push({id:nid(),name:n,schedule:s,remind_at:t||""});ls();return P()},
+ files:function(){return P([])},
+ delMed:function(id){return rm("m",id)},
+ suggest:function(id,a,b,c){L.loc[id]=[a,b,c];ls();return P()}};
+var DB=API_BASE?REM:LOC;
+
+var G={docs:[],a:[],r:[],m:[]},tab="home",cat="الكل",qv="",armed="",err="",rep={};
+var $=function(i){return document.getElementById(i)};
+function esc(s){var e=document.createElement("div");e.textContent=s;return e.innerHTML}
+function ea(s){return esc(s).replace(/"/g,"&quot;")}
+function norm(s){return String(s).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[\u064B-\u0652]/g,"").toLowerCase()}
+function slots(t){var m=/^(\d\d):\d\d-(\d\d):\d\d$/.exec(t||""),o=[];if(m)for(var h=+m[1];h<+m[2];h++)o.push((h<10?"0":"")+h+":00");return o}
+function can(d){return d.telemedicine&&d.verified}
+function np(p){var d=p.replace(/[\s\-()]/g,"").replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/^\+?964/,"0");if(d[0]!=="0")d="0"+d;return /^07\d{9}$/.test(d)?d:""}
+var TABS=[["home","🏠","الرئيسية"],["docs","🩺","الأطباء"],["appt","📅","مواعيدي"],["rec","📋","سجلي"],["rem","⏰","تذكير"]];
+function nav(){$("nav").innerHTML=TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("")}
+function go(t){tab=t;armed="";nav();render()}
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b)go(b.getAttribute("data-t"))};
+function refresh(){if(API_BASE&&!TK.a){render();return Promise.resolve()}return Promise.all([DB.docs(),DB.appts(),DB.recs(),DB.meds(),DB.files()]).then(function(x){G.docs=x[0];G.a=x[1];G.r=x[2];G.m=x[3];G.f=x[4];err="";render();sched()}).catch(function(){err="تعذّر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.";render()})}
+var IC={"أسنان":"🦷","أطفال":"🧸","قلبية":"❤️","عصبية":"🧠","جلدية":"🧴","عيون":"👁️","نسائية":"🌸","بولية":"💧","عظام":"🦴","أنف وأذن وحنجرة":"👂","باطنية":"🩺","أشعة":"📡","مختبر":"🧪","جراحة":"⚕️","طب عام":"🏥","غير محدد":"📋","أخرى":"➕"};
+var mv=0,UP=null;var FV=[];try{FV=JSON.parse(localStorage.getItem("sym_fav")||"[]")}catch(e){}
+var EM=/الم.{0,8}صدر|ضغط.{0,5}صدر|صعوب.{0,9}تنفس|ضيق.{0,6}تنفس|اختناق|اغماء|فقدان.{0,6}وعي|غيبوب|شلل|ضعف.{0,8}(جانب|نصف|ذراع|وجه|ساق)|التواء.{0,5}الوجه|صعوب.{0,6}كلام|ثقل.{0,6}(كلام|لسان)|نزيف شديد|نزيف.{0,8}لا يتوقف|قي.{0,4}دم|دم.{0,6}(براز|قيء)|تشنج|نوبه صرع|تورم.{0,8}(حلق|لسان|وجه)|تسمم|ابتلع.{0,8}(دواء|سم)|جرعه زائده|رضيع.{0,20}(حراره|سخونه|حمي)/;
+var SH=/انتحار|اذي نفسي|ايذاء نفسي|اؤذي نفسي|اقتل نفسي|اوذي نفسي|اريد ان اموت/;
+var CATS=["أخرى","أسنان","أطفال","قلبية","عصبية","جلدية","عيون","نسائية","بولية","عظام","أنف وأذن وحنجرة","باطنية","جراحة","أشعة","مختبر","طب عام"];
+var RU=[[/اسنان|ضرس|لثه|تقويم|حشو|تبييض|(^| )(ال)?سن( |$)/,"أسنان"],[/طفل|رضيع|ابني|بنتي|ولدي/,"أطفال"],[/قلب|خفقان|ضغط/,"قلبية"],[/جلد|حبوب|طفح|حكه|بشره|تساقط|(^| )(ال)?شعر( |$)/,"جلدية"],[/انف|اذن|حنجره|جيوب|لوز|سمع/,"أنف وأذن وحنجرة"],[/عين|عيون|(^| )(ال)?(نظر|بصر)|دموع/,"عيون"],[/حمل|دوره|نسائ|ولاده|عقم/,"نسائية"],[/بول|كلي|مثانه|بروستات|حصي|عقم/,"بولية"],[/عظم|كسر|كسور|مفصل|ركبه|كتف|رقبه|(^| )(ال)?ظهري?( |$)|عمود|فقرات|ديسك/,"عظام"],[/صداع|دوخه|اعصاب|تنميل|(^| )(ال)?ظهري?( |$)|عمود|فقرات|ديسك/,"عصبية"],[/معده|هضم|قولون|امساك|اسهال|حرقه|سكري|سكر|غده|درقيه|سعال|كحه|ربو|رئه|تنفس|حراره|سخونه|(^| )(ال)?حمي( |$)|انفلونزا|زكام/,"باطنية"],[/اشعه|سونار|رنين|مفراس/,"أشعة"],[/تحليل|مختبر/,"مختبر"]];
+function toast(m){var t=$("toast");t.textContent=m;t.className="toast on";setTimeout(function(){t.className="toast"},1800)}
+function sug(){var t=norm($("sy").value),o="";if(t.length<2){$("sr").innerHTML="";return}
+ var sh=SH.test(t),em=EM.test(t);
+ if(sh)o+='<div class="emg">💙 لست وحدك. إن كنت تفكر في إيذاء نفسك فتحدّث الآن مع شخص تثق به قريب منك، وتوجّه إلى أقرب طوارئ أو اتصل بالإسعاف، ولا تبقَ وحدك.</div>';
+ else if(em)o+='<div class="emg">⚠️ قد تكون حالة طارئة. اتصل بالإسعاف المحلي أو توجّه فورًا إلى أقرب مستشفى ولا تنتظر موعدًا.</div>';
+ var f=RU.filter(function(r){return r[0].test(t)}).slice(0,3);
+ o+=f.length?f.map(function(r){return '<button class="chip" data-c="'+r[1]+'">'+(IC[r[1]]||"⚕️")+' '+r[1]+' ← عرض الأطباء</button>'}).join(""):(sh||em?"":'<div class="mu" style="margin-top:6px">لم أفهم الوصف. جرّب كلمات مثل: قلب، جلد، عين، طفل، ركبة، صداع.</div>');
+ $("sr").innerHTML=o}
+function av(n){var s=n.replace(/^د\. ?/,"").trim(),c=0,i;for(i=0;i<s.length;i++)c+=s.charCodeAt(i);var k=c%360;return '<span class="av" style="background:linear-gradient(135deg,hsl('+k+' 65% 42%),hsl('+((k+50)%360)+' 70% 55%))">'+esc(s.charAt(0)||"د")+'</span>'}
+function card(d){var f=FV.indexOf(d.id)>=0,h='<div class="card"><div class="hd">'+av(d.name)+'<div class="gr"><h3>'+esc(d.name)+'</h3><div class="row" style="margin-top:2px"><span class="tag">'+(IC[d.category]||"⚕️")+" "+esc(d.category)+'</span>'+(d.verified?'<span class="tag ok">✔ مؤكد</span>':'<span class="tag w">غير مؤكد</span>')+'</div></div><button class="star" data-f="'+d.id+'" aria-label="مفضلة">'+(f?"⭐":"☆")+'</button></div><div class="mu" style="margin-top:6px">'+esc(d.specialty)+'</div>';
+ if(d.available_time)h+='<div class="mu">أوقات الاستشارة: '+esc(d.available_time)+'</div>';
+ if(d.note)h+='<div class="mu">'+esc(d.note)+'</div>';
+ h+='<div class="row">';
+ if(can(d))h+='<button class="btn" data-b="'+d.id+'">احجز موعدًا</button><button class="btn s" data-v="'+d.id+'">مكالمة فيديو</button>';
+ d.phones.forEach(function(p){h+='<a class="btn" href="tel:'+p+'">'+p+' ☎</a><button class="btn s" data-cp="'+p+'">نسخ</button>'});
+ h+=d.lat!=null?'<a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lng+'">📍 الموقع'+(d.location_verified?'':' (غير مؤكد)')+'</a>':'<button class="btn s" data-loc="'+d.id+'">📍 اقترح الموقع</button>';
+ if(!d.phones.length&&!can(d))h+='<span class="mu">لا يوجد رقم</span>';
+ if(!d.verified)h+=rep[d.id]?'<span class="mu">تم الإبلاغ</span>':'<button class="btn d" data-p="'+d.id+'">إبلاغ عن خطأ</button>';
+ return h+'</div></div>'}
+function hav(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),z=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 12742*Math.asin(Math.sqrt(z))}
+function pc(s){var m=/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/.exec(s||"");if(!m)return null;var a=+m[1],b=+m[2];return a>=29&&a<=37.5&&b>=38.7&&b<=48.7?[a,b]:null}
+function mapv(o){var pts=o.filter(function(d){return d.lat!=null});
+ var s='<div class="glass"><div class="mu">'+pts.length+' من '+o.length+' عيادة لها موقع. الرسم تخطيطي بلا خريطة خلفية؛ للملاحة اضغط «فتح في الخرائط».</div><div class="row"><button class="btn s" data-near="1">📍 الأقرب إليّ</button></div>';
+ if(!pts.length){$("dl").innerHTML=s+'<div class="mu" style="margin-top:8px">لا توجد مواقع بعد. افتح بطاقة الطبيب في القائمة واضغط «اقترح الموقع» وأنت في العيادة.</div></div>';return}
+ if(UP)pts.forEach(function(d){d.km=hav(UP[0],UP[1],d.lat,d.lng)});
+ pts=pts.slice().sort(function(a,b){return UP?a.km-b.km:0});
+ var la=pts.map(function(d){return d.lat}).concat(UP?[UP[0]]:[]),ln=pts.map(function(d){return d.lng}).concat(UP?[UP[1]]:[]);
+ var a0=Math.min.apply(0,la),a1=Math.max.apply(0,la),b0=Math.min.apply(0,ln),b1=Math.max.apply(0,ln),sa=Math.max(a1-a0,.01),sb=Math.max(b1-b0,.01);
+ function X(v){return (20+(v-b0)/sb*280).toFixed(1)}function Y(v){return (200-(v-a0)/sa*180).toFixed(1)}
+ s+='<svg viewBox="0 0 320 220" style="width:100%;background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-top:8px" role="img" aria-label="رسم تخطيطي لمواقع العيادات">';
+ pts.forEach(function(d,i){s+='<circle cx="'+X(d.lng)+'" cy="'+Y(d.lat)+'" r="9" fill="var(--pr)"/><text x="'+X(d.lng)+'" y="'+(+Y(d.lat)+4)+'" text-anchor="middle" font-size="10" fill="#fff">'+(i+1)+'</text>'});
+ if(UP)s+='<circle cx="'+X(UP[1])+'" cy="'+Y(UP[0])+'" r="7" fill="#e8590c"/><text x="'+X(UP[1])+'" y="'+(+Y(UP[0])-11)+'" text-anchor="middle" font-size="9" fill="var(--tx)">أنت</text>';
+ s+='</svg></div>';
+ pts.forEach(function(d,i){s+='<div class="card"><b>'+(i+1)+'. '+esc(d.name)+'</b><div class="mu">'+esc(d.specialty)+(d.address?' · '+esc(d.address):'')+(d.km!=null?' · '+d.km.toFixed(1)+' كم':'')+(d.location_verified?'':' · موقع غير مؤكد')+'</div><div class="row"><a class="btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+d.lat+','+d.lng+'">📍 فتح في الخرائط</a></div></div>'});
+ $("dl").innerHTML=s}
+function locDlg(id){var d=G.docs.filter(function(x){return x.id===id})[0];
+ dlg('<h3 style="margin:0">موقع عيادة '+esc(d.name)+'</h3><div class="mu">اضغط «موقعي الحالي» وأنت داخل العيادة فقط، أو الصق رابط خرائط جوجل أو إحداثيات. لا نتتبع موقعك؛ يُرسل ما تختاره فقط.</div><button class="btn s" id="gp" style="margin-top:8px">📍 موقعي الحالي</button><input id="ll" dir="ltr" placeholder="32.4637, 44.4196 أو رابط خرائط" maxlength="200"><input id="ad" placeholder="العنوان أو أقرب نقطة دالة" maxlength="120">'+BT);
+ $("gp").onclick=function(){if(!navigator.geolocation)return fail({message:"الجهاز لا يدعم تحديد الموقع."});navigator.geolocation.getCurrentPosition(function(p){$("ll").value=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)},function(){fail({message:"تعذّر تحديد موقعك. اكتب الإحداثيات يدويًا."})})};
+ $("o").onclick=function(){var c=pc($("ll").value);if(!c)return fail({message:"إحداثيات غير صحيحة أو خارج العراق. مثال: 32.4637, 44.4196"});
+  DB.suggest(id,c[0],c[1],$("ad").value.trim()).then(function(){$("dlg").close();toast(API_BASE?"أُرسل الموقع للمراجعة":"تم حفظ الموقع");return refresh()}).catch(fail)}}
+var FIRED={};try{FIRED=JSON.parse(localStorage.getItem("sym_fired")||"{}")}catch(e){}
+function pad(n){return (n<10?"0":"")+n}
+function notify(t,b){try{if(window.Notification&&Notification.permission==="granted"){new Notification(t,{body:b,icon:"icon-192.png"});return}}catch(e){}toast(t+": "+b)}
+function tick(){var d=new Date(),ds=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=pad(d.getHours())+":"+pad(d.getMinutes()),ch=0;
+ (G.m||[]).forEach(function(m){if(m.remind_at&&m.remind_at===hm){var k="m"+m.id+ds+hm;if(!FIRED[k]){FIRED[k]=1;ch=1;notify("حان موعد الدواء",m.name+(m.schedule?" — "+m.schedule:""))}}});
+ (G.a||[]).forEach(function(a){var df=(new Date(a.date+"T"+a.time+":00")-d)/60000;if(df>0&&df<=60){var k="a"+a.id;if(!FIRED[k]){FIRED[k]=1;ch=1;notify("موعد قريب",a.doctor+" — "+a.time)}}});
+ if(ch){var ks=Object.keys(FIRED);if(ks.length>200)ks.slice(0,ks.length-200).forEach(function(k){delete FIRED[k]});try{localStorage.setItem("sym_fired",J(FIRED))}catch(e){}}}
+setInterval(tick,20000);
+function LN(){return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications}
+function nid2(p,id){return p*100000000+(Math.abs(id)%100000000)}
+function sched(){var p=LN();if(!p)return;var q=[],now=new Date();
+ (G.m||[]).forEach(function(m){if(/^\d\d:\d\d$/.test(m.remind_at||"")){var t=m.remind_at.split(":");q.push({id:nid2(1,m.id),title:"حان موعد الدواء",body:m.name+(m.schedule?" — "+m.schedule:""),schedule:{on:{hour:+t[0],minute:+t[1]},repeats:true,allowWhileIdle:true}})}});
+ (G.a||[]).forEach(function(a){var t=new Date(new Date(a.date+"T"+a.time+":00").getTime()-3600000);if(t>now)q.push({id:nid2(2,a.id),title:"موعد طبي بعد ساعة",body:a.doctor+" — "+a.time,schedule:{at:t,allowWhileIdle:true}})});
+ p.getPending().then(function(r){return r.notifications.length?p.cancel({notifications:r.notifications}):0}).then(function(){return q.length?p.schedule({notifications:q}):0}).catch(function(){})}
+function enableNotif(){var p=LN();
+ if(p){p.requestPermissions().then(function(r){toast(r.display==="granted"?"تم تفعيل الإشعارات":"لم يُمنح الإذن");sched()}).catch(function(){toast("تعذّر طلب الإذن")});return}
+ if(!window.Notification)return toast("المتصفح لا يدعم الإشعارات");
+ Notification.requestPermission().then(function(r){toast(r==="granted"?"تم تفعيل الإشعارات":"لم يُمنح الإذن")})}
+function fl(r){return (G.f||[]).filter(function(f){return f.record_id===r.id}).map(function(f){return '<div class="row"><button class="chip" data-dl="'+f.id+'" data-fn="'+ea(f.filename)+'">📄 '+esc(f.filename)+'</button><button class="chip" data-df="'+f.id+'" aria-label="حذف الملف">✕</button></div>'}).join("")}
+function attach(rid){var i=document.createElement("input");i.type="file";i.accept="image/jpeg,image/png,application/pdf";
+ i.onchange=function(){var f=i.files[0];if(!f)return;if(f.size>5*1024*1024)return toast("الحد الأقصى 5 ميغابايت");var r=new FileReader();
+  r.onload=function(){rq("/records/"+rid+"/attachments",{method:"POST",body:J({filename:f.name,data:String(r.result).split(",")[1]})}).then(function(){toast("تم رفع الملف");return refresh()}).catch(function(e){toast(e.message)})};r.readAsDataURL(f)};i.click()}
+function dlf(id,name){fetch(API_BASE+"/attachments/"+id,{headers:{Authorization:"Bearer "+TK.a}}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}).catch(function(){toast("تعذّر تنزيل الملف")})}
+function dl(){var q=norm(qv),o=G.docs.filter(function(d){return (cat==="الكل"||(cat==="⭐ المفضلة"?FV.indexOf(d.id)>=0:d.category===cat))&&(!q||norm(d.name+" "+d.specialty+" "+d.phones.join(" ")).indexOf(q)>=0)});
+ if(mv)return mapv(o);
+ $("dl").innerHTML='<div class="mu" style="margin:6px 2px">'+o.length+' نتيجة</div>'+(o.map(card).join("")||'<div class="card mu">لا توجد نتائج. أضف الطبيب بنفسك.</div>')}
+var lp="";
+function login(){err="";var h='<h2>تسجيل الدخول</h2><div class="card">'+(lp?'<div class="mu">أدخل الرمز المرسل إلى '+esc(lp)+'</div><input id="lc" inputmode="numeric" dir="ltr" maxlength="6" placeholder="000000"><div class="err" id="e"></div><div class="row"><button class="btn s" id="lb">رجوع</button><button class="btn" id="lo">تأكيد</button></div>':'<div class="mu">أدخل رقم هاتفك لإرسال رمز تحقق. بياناتك الصحية تُربط بحسابك فقط.</div><input id="lph" type="tel" dir="ltr" placeholder="07xxxxxxxxx" maxlength="16"><div class="err" id="e"></div><div class="row"><button class="btn" id="lo">إرسال الرمز</button></div>')+'</div>';
+ $("v").innerHTML=h;
+ if(lp){$("lb").onclick=function(){lp="";login()};$("lo").onclick=function(){rq("/auth/verify",{method:"POST",body:J({phone:lp,code:$("lc").value.trim()})}).then(function(d){stk(d.access_token,d.refresh_token);lp="";return refresh()}).catch(fail)}}
+ else $("lo").onclick=function(){var p=np($("lph").value);if(!p)return fail({message:"الرقم غير صحيح. مثال: 07801234567"});rq("/auth/request-otp",{method:"POST",body:J({phone:p})}).then(function(d){lp=p;login();if(d&&d.dev_code)$("e").textContent="رمز التجربة: "+d.dev_code}).catch(fail)}}
+function out_(){G={docs:[],a:[],r:[],m:[]};stk();render()}
+function render(){if(API_BASE&&!TK.a)return login();var h=err?'<div class="warn">'+err+' <button class="btn s" data-g="retry">إعادة المحاولة</button></div>':"";
+ if(tab==="home"){var up=G.a[0],cc={};G.docs.forEach(function(d){cc[d.category]=(cc[d.category]||0)+1});
+  var ks=Object.keys(cc).filter(function(k){return k!=="غير محدد"&&k!=="أخرى"}).sort(function(a,b){return cc[b]-cc[a]}).slice(0,8);
+  h+='<div class="glass"><h3>🧭 مساعد اختيار التخصص</h3><div class="mu" style="margin:2px 0 0">اكتب ما تشعر به أو ما تبحث عنه فأقترح التخصص الأنسب. اقتراح عام قائم على كلمات مفتاحية وليس تشخيصًا.</div><input id="sy" placeholder="مثال: ألم في الركبة، طفلي عنده حرارة…" maxlength="120"><div id="sr"></div></div>';
+  h+='<div class="grid" style="margin-bottom:6px"><button class="tile" data-g="docs"><b>🩺</b>الأطباء ('+G.docs.length+')</button><button class="tile" data-g="appt"><b>📅</b>مواعيدي ('+G.a.length+')</button></div>';
+  h+='<h2>التخصصات</h2><div class="cats">'+ks.map(function(k){return '<button class="cat" data-c="'+ea(k)+'"><b>'+(IC[k]||"⚕️")+'</b>'+esc(k)+'<small>'+cc[k]+'</small></button>'}).join("")+'</div>';
+  var fv=G.docs.filter(function(d){return FV.indexOf(d.id)>=0}).slice(0,5);if(fv.length)h+='<h2>⭐ أطبائي المفضلون</h2>'+fv.map(card).join("");
+  h+='<h2>موعدك القادم</h2><div class="card">'+(up?'<h3>'+esc(up.doctor)+'</h3><div class="mu">'+esc(up.date)+' · '+esc(up.time)+' · '+esc(up.patient_name)+'</div>':'<div class="mu">لا توجد مواعيد بعد.</div>')+'</div>';
+  h+='<div class="warn">'+(API_BASE?'متصل بالخادم. ':'وضع تجريبي: الدليل من القائمة المزوّدة وبيانات حسابك على جهازك فقط. ')+'الأطباء غير المؤكدين يُعرضون كأرقام اتصال فقط، والحجز عبر التطبيق لمن أكّد رقمه ووافق. لا يغني التطبيق عن الاستشارة الطبية، وفي الطوارئ اتصل بأقرب مستشفى.</div>'+(API_BASE?'<div class="row"><button class="btn s" data-g="out">تسجيل الخروج</button><button class="btn d" data-g="del">'+(armed==="del"?"تأكيد حذف حسابي وبياناتي؟":"حذف حسابي")+'</button></div>':"")}
+ if(tab==="docs"){var cs=["الكل","⭐ المفضلة"];G.docs.forEach(function(d){if(cs.indexOf(d.category)<0)cs.push(d.category)});if(cs.indexOf("أسنان")<0)cs.push("أسنان");
+  h+='<h2>الأطباء</h2><div class="row" style="margin:0 0 4px"><button class="btn'+(mv?' s':'')+'" data-mv="0">☰ قائمة</button><button class="btn'+(mv?'':' s')+'" data-mv="1">🗺️ خريطة</button></div><input id="q" type="search" placeholder="ابحث بالاسم أو التخصص أو الرقم…" value="'+ea(qv)+'"><select id="sf">'+cs.map(function(x){return '<option'+(x===cat?' selected':'')+'>'+esc(x)+'</option>'}).join("")+'</select><div id="dl"></div><button class="btn" style="margin-top:6px" data-ad="1">+ إضافة طبيب</button>'}
+ if(tab==="appt"){h+='<h2>مواعيدي</h2>'+(G.a.length?'':'<div class="card mu">لا توجد مواعيد. احجز من قائمة الأطباء.</div>');
+  G.a.forEach(function(a){var k="a"+a.id;h+='<div class="card"><h3>'+esc(a.doctor)+'</h3><div class="mu">'+esc(a.date)+' · '+esc(a.time)+'<br>المريض: '+esc(a.patient_name)+'</div><div class="row">'+(API_BASE?'<a class="btn" href="call.html?room='+a.id+'">🎥 دخول المكالمة</a>':'')+'<button class="btn d" data-x="'+k+'">'+(armed===k?"تأكيد الإلغاء؟":"إلغاء الموعد")+'</button></div></div>'})}
+ if(tab==="rec"){h+='<h2>السجل الصحي</h2><button class="btn" data-n="r">+ إضافة سجل</button>'+(G.r.length?'':'<div class="card mu" style="margin-top:10px">لا توجد سجلات.</div>');
+  G.r.forEach(function(r){var k="r"+r.id;h+='<div class="card" style="margin-top:10px"><h3>'+esc(r.kind)+'</h3><div class="mu">'+esc(r.date)+'</div><p style="margin:6px 0 0">'+esc(r.text)+'</p>'+fl(r)+'<div class="row"><button class="btn s" data-at="'+r.id+'">📎 إرفاق ملف</button><button class="btn d" data-x="'+k+'">'+(armed===k?"تأكيد الحذف؟":"حذف")+'</button></div></div>'});
+  h+='<div class="warn">يمكن إرفاق صور (JPG/PNG) وملفات PDF حتى 5 ميغابايت لكل ملف، وتُشفَّر على الخادم ولا يراها غيرك. تعمل المرفقات في النسخة المتصلة بالخادم.</div>'}
+ if(tab==="rem"){h+='<h2>تذكير الأدوية</h2><button class="btn" data-n="m">+ إضافة دواء</button>'+(G.m.length?'':'<div class="card mu" style="margin-top:10px">لا توجد أدوية مضافة.</div>');
+  G.m.forEach(function(m){var k="m"+m.id;h+='<div class="card" style="margin-top:10px"><h3>💊 '+esc(m.name)+'</h3><div class="mu">'+esc(m.schedule||"بلا تفاصيل")+(m.remind_at?" · ⏰ "+esc(m.remind_at):"")+'</div><div class="row"><button class="btn d" data-x="'+k+'">'+(armed===k?"تأكيد الحذف؟":"حذف")+'</button></div></div>'});
+  h+='<button class="btn s" data-notif="1" style="margin-top:10px">🔔 تفعيل الإشعارات</button><div class="warn">التذكير يعمل والتطبيق مفتوح في المتصفح. للتذكير والتطبيق مغلق استخدم نسخة أندرويد (تحتاج تجربة على هاتف حقيقي).</div>'}
+ $("v").innerHTML=h;
+ if(tab==="home")$("sy").oninput=sug;if(tab==="docs"){dl();$("q").oninput=function(){qv=this.value;dl()};$("sf").onchange=function(){cat=this.value;dl()}}}
+$("v").onclick=function(e){var t=e.target.closest("button");if(!t)return;var s=t.dataset;
+ if(s.at){if(!API_BASE)return toast("المرفقات تعمل بعد ربط التطبيق بالخادم");return attach(+s.at)}
+ if(s.dl)return dlf(+s.dl,s.fn);
+ if(s.df){rq("/attachments/"+s.df,{method:"DELETE"}).then(refresh).catch(function(e){toast(e.message)});return}
+ if(s.notif)return enableNotif();
+ if(s.mv){mv=+s.mv;render();return}
+ if(s.loc)return locDlg(+s.loc);
+ if(s.near){if(!navigator.geolocation)return toast("الجهاز لا يدعم تحديد الموقع");navigator.geolocation.getCurrentPosition(function(p){UP=[p.coords.latitude,p.coords.longitude];dl()},function(){toast("تعذّر تحديد موقعك")});return}
+ if(s.c){cat=s.c;qv="";go("docs");return}
+ if(s.f){var i=FV.indexOf(+s.f);if(i<0)FV.push(+s.f);else FV.splice(i,1);try{localStorage.setItem("sym_fav",J(FV))}catch(e){}render();return}
+ if(s.cp){try{navigator.clipboard.writeText(s.cp).then(function(){toast("تم نسخ الرقم")},function(){toast(s.cp)})}catch(e){toast(s.cp)}return}
+ if(s.g==="retry")return refresh();
+ if(s.g==="out"){rq("/auth/logout",{method:"POST",body:J({refresh_token:TK.r})}).catch(function(){}).then(out_);return}
+ if(s.g==="del"){if(armed!=="del"){armed="del";render();return}armed="";rq("/auth/me",{method:"DELETE"}).then(out_).catch(function(){});return}
+ if(s.g)return go(s.g);
+ if(s.b)return book(+s.b);if(s.v)return video(+s.v);if(s.n)return add(s.n);if(s.ad)return addDoc();
+ if(s.p){DB.report(+s.p).then(function(){rep[s.p]=1;render()},function(){});return}
+ if(s.x){var k=s.x;if(armed!==k){armed=k;render();return}armed="";var c=k[0],id=+k.slice(1);
+  (c==="a"?DB.cancel(id):c==="r"?DB.delRec(id):DB.delMed(id)).then(refresh)}};
+function dlg(h){$("dlg").innerHTML=h;$("dlg").showModal();$("c").onclick=function(){$("dlg").close()}}
+function fail(x){$("e").textContent=x.message||"حدث خطأ"}
+var BT='<div class="err" id="e"></div><div class="row"><button class="btn s" id="c">إلغاء</button><button class="btn" id="o">حفظ</button></div>';
+function book(id){var d=G.docs.filter(function(x){return x.id===id})[0],sl=slots(d.available_time);
+ dlg('<h3 style="margin:0">حجز مع '+esc(d.name)+'</h3><input id="p" placeholder="اسم المريض" maxlength="60"><input id="d" type="date" min="'+today()+'" value="'+today()+'"><select id="t">'+sl.map(function(x){return '<option>'+x+'</option>'}).join("")+'</select>'+BT);
+ $("o").onclick=function(){var p=$("p").value.trim();if(p.length<2)return fail({message:"اكتب اسم المريض."});if(!sl.length)return fail({message:"لا توجد أوقات متاحة."});
+  DB.book({doctor_id:id,patient_name:p,date:$("d").value,time:$("t").value}).then(function(){$("dlg").close();tab="appt";nav();return refresh()}).catch(fail)}}
+function video(id){var d=G.docs.filter(function(x){return x.id===id})[0];
+ dlg('<h3 style="margin:0 0 8px">مكالمة مع '+esc(d.name)+'</h3><div class="call">'+(API_BASE?"احجز موعدًا، ثم ادخل المكالمة من بطاقة موعدك في «مواعيدي» قبل الموعد بـ15 دقيقة.":"مكالمات الفيديو تعمل في النسخة المتصلة بالخادم.")+'</div><div class="row"><button class="btn s" id="c">إغلاق</button></div>')}
+function addDoc(){dlg('<h3 style="margin:0">إضافة طبيب جديد</h3><div class="mu">يُحفظ كغير مؤكد حتى تتم مراجعته.</div><input id="fn" placeholder="اسم الطبيب (مطلوب)" maxlength="60"><input id="fs" placeholder="التخصص (مثال: تقويم أسنان)" maxlength="80"><select id="fc">'+CATS.map(function(x,i){return '<option value="'+x+'">'+(i?x:"التصنيف (اختياري)")+'</option>'}).join("")+'</select><input id="fp" type="tel" dir="ltr" placeholder="رقم الحجز 07xxxxxxxxx (مطلوب)" maxlength="16">'+BT);
+ $("o").onclick=function(){var n=$("fn").value.trim(),p=np($("fp").value);if(n.length<2)return fail({message:"اكتب اسم الطبيب."});if(!p)return fail({message:"الرقم غير صحيح. مثال: 07801234567"});
+  DB.add(/^د[. ]/.test(n)?n:"د. "+n,$("fs").value.trim()||($("fc").value!=="أخرى"?$("fc").value:"غير محدد"),p,$("fc").value).then(function(){$("dlg").close();cat="الكل";qv="";return refresh()}).catch(fail)}}
+function add(k){
+ if(k==="r"){dlg('<h3 style="margin:0">إضافة سجل</h3><select id="k"><option>وصفة طبية</option><option>تشخيص</option><option>نتيجة تحليل</option><option>ملاحظة</option></select><textarea id="x" rows="4" placeholder="التفاصيل" maxlength="400"></textarea>'+BT);
+  $("o").onclick=function(){var x=$("x").value.trim();if(!x)return fail({message:"اكتب التفاصيل."});DB.addRec($("k").value,x).then(function(){$("dlg").close();return refresh()}).catch(fail)}}
+ else{dlg('<h3 style="margin:0">إضافة دواء</h3><input id="n" placeholder="اسم الدواء" maxlength="60"><input id="h" placeholder="الجرعة والوقت (مثال: حبة كل 8 ساعات)" maxlength="80"><div class="mu" style="margin-top:8px">وقت التذكير اليومي (اختياري)</div><input id="rt" type="time">'+BT);
+  $("o").onclick=function(){var n=$("n").value.trim();if(!n)return fail({message:"اكتب اسم الدواء."});DB.addMed(n,$("h").value.trim(),$("rt").value).then(function(){$("dlg").close();return refresh()}).catch(fail)}}}
+nav();render();refresh();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
