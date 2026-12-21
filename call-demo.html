@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تجربة مكالمة فيديو - SYM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082b57">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06142a;color:#e8f0fc;font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:#082b57;display:flex;justify-content:space-between;align-items:center}
+main{max-width:640px;margin:auto;padding:14px}
+.card{background:#0e2342;border:1px solid #223a5e;border-radius:16px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 6px;font-size:1.05rem}.mu{color:#9bb5d8;font-size:.85rem}
+textarea{width:100%;height:90px;margin-top:8px;border-radius:12px;border:1px solid #223a5e;background:#06142a;color:#e8f0fc;padding:10px;direction:ltr;font-size:.75rem}
+.btn{border:0;border-radius:12px;padding:10px 14px;margin:8px 6px 0 0;font:inherit;cursor:pointer;background:#2f80ed;color:#fff}.btn.s{background:#1d3a66}
+.stage{position:relative;background:#000;border-radius:16px;overflow:hidden;height:46vh;min-height:240px}
+#rv{width:100%;height:100%;object-fit:contain}
+#lv{position:absolute;bottom:10px;inset-inline-start:10px;width:28%;max-width:150px;border-radius:10px;border:2px solid #fff4;transform:scaleX(-1);background:#111}
+.warn{background:#183154;border-radius:12px;padding:10px 12px;font-size:.8rem;margin:10px 0}
+#st{font-size:.9rem}.hide{display:none}
+</style>
+</head>
+<body>
+<header><b>SYM · تجربة مكالمة فيديو</b><a href="index.html" style="color:#bfe0ff;font-size:.85rem">رجوع</a></header>
+<main>
+<div class="warn">هذه تجربة <b>بدون خادم</b> لاختبار الكاميرا والصوت بين جهازين. ليست مكالمة استشارة حقيقية (لا موعد ولا حساب ولا طبيب). ما تحتاجه: فتح الصفحة على الجهازين عبر HTTPS، وإرسال رمزين بينكما (واتساب مثلًا). لا يمر الفيديو عبر أي خادم لنا، لكن الاتصال يستخدم خدمة STUN عامة لمساعدة الأجهزة على إيجاد بعضها.</div>
+<div class="stage"><video id="rv" autoplay playsinline></video><video id="lv" autoplay playsinline muted></video></div>
+<div id="st" class="mu" style="margin:8px 2px">اختر دورك للبدء.</div>
+<div class="card" id="roles"><h2>اختر دورك</h2>
+ <button class="btn" id="bh">① أنا أبدأ المكالمة (أنشئ رمز الدعوة)</button>
+ <button class="btn s" id="bg">② أنا أنضم (لدي رمز دعوة)</button></div>
+<div class="card hide" id="host"><h2>الخطوة 1: أرسل هذا الرمز للطرف الآخر</h2>
+ <textarea id="code1" readonly placeholder="جارٍ إنشاء الرمز…"></textarea>
+ <button class="btn s" id="cp1">نسخ</button><button class="btn s" id="sh1">مشاركة</button>
+ <h2 style="margin-top:14px">الخطوة 2: الصق رمز الرد القادم منه</h2>
+ <textarea id="ans" placeholder="رمز الرد"></textarea><button class="btn" id="go">اتصال</button></div>
+<div class="card hide" id="guest"><h2>الخطوة 1: الصق رمز الدعوة</h2>
+ <textarea id="inv" placeholder="رمز الدعوة"></textarea><button class="btn" id="mk">إنشاء رمز الرد</button>
+ <div id="g2" class="hide"><h2 style="margin-top:14px">الخطوة 2: أرسل هذا الرمز للطرف الآخر</h2>
+ <textarea id="code2" readonly></textarea><button class="btn s" id="cp2">نسخ</button><button class="btn s" id="sh2">مشاركة</button>
+ <div class="mu">بعد أن يلصقه ويضغط «اتصال» تبدأ المكالمة تلقائيًا.</div></div></div>
+<div class="card hide" id="ctl"><button class="btn s" id="bm">🎤 كتم</button><button class="btn s" id="bc">📷 إيقاف الكاميرا</button><button class="btn" id="be" style="background:#d93025">إنهاء</button></div>
+</main>
+<script>
+var pc,local,ICE=[{urls:"stun:stun.l.google.com:19302"}],mic=true,cam=true;
+function $(i){return document.getElementById(i)}
+function st(m){$("st").textContent=m}
+function show(i){$(i).classList.remove("hide")}
+function enc(d){return btoa(JSON.stringify({t:d.type,s:d.sdp}))}
+function dec(s){var o=JSON.parse(atob(s.replace(/\s+/g,"")));return {type:o.t,sdp:o.s}}
+function media(){if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return Promise.reject(new Error("يلزم فتح الصفحة عبر HTTPS في متصفح حديث."));
+ return navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:"user"},audio:{echoCancellation:true,noiseSuppression:true}}).then(function(s){local=s;$("lv").srcObject=s}).catch(function(){throw new Error("لم يُسمح بالكاميرا أو الميكروفون.")})}
+function mk(){pc=new RTCPeerConnection({iceServers:ICE});local.getTracks().forEach(function(t){pc.addTrack(t,local)});
+ pc.ontrack=function(e){$("rv").srcObject=e.streams[0]};
+ pc.onconnectionstatechange=function(){var s=pc.connectionState;if(s==="connected"){st("متصل ✔");show("ctl")}else if(s==="failed")st("تعذّر الاتصال المباشر. جرّب الجهازين على نفس شبكة الواي فاي، أو قد تحتاج شبكتك إلى خادم TURN.");else if(s==="disconnected")st("الاتصال ضعيف…")}}
+function gathered(){return new Promise(function(r){if(pc.iceGatheringState==="complete")return r();var t=setTimeout(r,4000);pc.onicegatheringstatechange=function(){if(pc.iceGatheringState==="complete"){clearTimeout(t);r()}}})}
+function copy(id){var t=$(id);t.select();try{navigator.clipboard.writeText(t.value).then(function(){st("تم النسخ ✔")},function(){document.execCommand("copy");st("تم النسخ ✔")})}catch(e){document.execCommand("copy");st("تم النسخ ✔")}}
+function share(id){var v=$(id).value;if(navigator.share)navigator.share({text:v}).catch(function(){});else copy(id)}
+function fail(e){st("خطأ: "+(e&&e.message?e.message:"حدث خطأ"))}
+$("bh").onclick=function(){$("roles").classList.add("hide");show("host");st("جارٍ تشغيل الكاميرا وإنشاء الرمز…");
+ media().then(function(){mk();return pc.createOffer()}).then(function(o){return pc.setLocalDescription(o)}).then(gathered).then(function(){$("code1").value=enc(pc.localDescription);st("أرسل الرمز للطرف الآخر ثم الصق رمز رده.")}).catch(fail)};
+$("go").onclick=function(){try{pc.setRemoteDescription(dec($("ans").value)).then(function(){st("جارٍ الاتصال…")}).catch(fail)}catch(e){fail({message:"رمز الرد غير صالح."})}};
+$("bg").onclick=function(){$("roles").classList.add("hide");show("guest");st("الصق رمز الدعوة.")};
+$("mk").onclick=function(){var d;try{d=dec($("inv").value)}catch(e){return fail({message:"رمز الدعوة غير صالح."})}
+ st("جارٍ تشغيل الكاميرا…");media().then(function(){mk();return pc.setRemoteDescription(d)}).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(gathered).then(function(){$("code2").value=enc(pc.localDescription);show("g2");st("أرسل رمز الرد للطرف الآخر.")}).catch(fail)};
+$("cp1").onclick=function(){copy("code1")};$("sh1").onclick=function(){share("code1")};$("cp2").onclick=function(){copy("code2")};$("sh2").onclick=function(){share("code2")};
+$("bm").onclick=function(){mic=!mic;local.getAudioTracks().forEach(function(t){t.enabled=mic});this.textContent=mic?"🎤 كتم":"🎤 تشغيل الصوت"};
+$("bc").onclick=function(){cam=!cam;local.getVideoTracks().forEach(function(t){t.enabled=cam});this.textContent=cam?"📷 إيقاف الكاميرا":"📷 تشغيل الكاميرا"};
+$("be").onclick=function(){if(pc)pc.close();if(local)local.getTracks().forEach(function(t){t.stop()});st("انتهت المكالمة.");$("ctl").classList.add("hide")};
+</script>
+</body>
+</html>
